@@ -1,0 +1,6 @@
+<a class="entry" data-note="{{ post.content | strip_html | strip_newlines | escape }}" href="{{ post.url | escape }}">
+<div><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+<span class="tag">{{ post.topic | default: '学习笔记' | escape }}</span>
+<h3>{{ post.title | escape }}</h3>
+<p>{{ post.content | strip_html | normalize_whitespace | truncate: 88 | escape }}</p></div>
+<span class="arrow" aria-hidden="true">→</span></a>

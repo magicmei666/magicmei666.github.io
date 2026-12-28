@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<section class="cover">
+<div class="covertext">
+<div class="byline">MAGICMEI666</div>
+<h1>学习手记</h1>
+<p>记下学到的东西，也留下还没想明白的问题。</p>
+</div>
+</section>
+<section class="list">
+<div class="toolbar"><h2>{% if site.posts.size == 0 %}笔记本{% else %}最近笔记{% endif %}</h2>{% include search.html %}</div>
+{% for post in site.posts limit:10 %}{% include entry.html %}{% endfor %}
+{% if site.posts.size == 0 %}
+<a class="welcome" href="/guide/" data-note="学习笔记 入门 标题 正文 GitHub 发布">
+  <img width="156" height="110" src="/pencil.svg" alt="">
+  <div><span class="tag">写作指南</span>
+  <h3>从一个问题开始，写下第一篇笔记</h3>
+  <p>一份可以直接套用的模板，记录思路、例子和下一步。</p></div>
+  <span class="arrow" aria-hidden="true">→</span>
+</a>
+{% elsif site.posts.size > 10 %}<a class="more" href="/archive/">查看全部 {{ site.posts.size }} 篇笔记 →</a>{% endif %}
+<p id="nothing" hidden role="status">没找到匹配的笔记，换个关键词试试。{% if site.posts.size > 10 %}也可以去<a href="/archive/">归档</a>搜索全部笔记。{% endif %}</p>
+</section>

@@ -1,0 +1,18 @@
+title: 拾页 · 学习手记
+description: 记录学习中的问题、尝试和收获。
+url: https://magicmei666.github.io
+lang: zh-CN
+timezone: Asia/Shanghai
+permalink: /notes/:year/:month/:day/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: true
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: note
+exclude:
+  - README.md

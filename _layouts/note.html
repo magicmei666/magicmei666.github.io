@@ -1,0 +1,10 @@
+---
+layout: default
+---
+<article class="paper">
+<a class="back" href="/">← 返回首页</a>
+<h1>{{ page.title | escape }}</h1>
+<div class="meta">{% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y 年 %-m 月 %-d 日" }}</time>{% endif %}<span class="tag">{{ page.topic | default: '学习笔记' | escape }}</span></div>
+<div class="body">{{ content }}</div>
+{% if page.date %}<div class="postlinks"><a href="/archive/">← 笔记归档</a><a href="https://github.com/magicmei666/magicmei666.github.io/edit/main/{{ page.path | uri_escape }}">编辑笔记 ↗</a></div>{% endif %}
+</article>

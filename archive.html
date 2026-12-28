@@ -1,0 +1,12 @@
+---
+layout: default
+title: 笔记归档
+permalink: /archive/
+---
+<section class="list archive">
+<div class="toolbar"><h1>笔记归档</h1>{% include search.html %}</div>
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}<section data-group><h2>{{ year.name }} 年</h2>
+{% for post in year.items %}{% include entry.html %}{% endfor %}</section>{% endfor %}
+<p id="nothing" role="status">{% if site.posts.size > 0 %}没找到匹配的笔记，换个关键词试试。{% else %}第一篇笔记发布后，就会出现在这里。{% endif %}</p>
+</section>
